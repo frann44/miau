@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Psicólogo Jurídico - Análise Completa de Oportunidades</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .main-container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+        }
+
+        .header h1 {
+            font-size: 48px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header p {
+            font-size: 20px;
+            opacity: 0.9;
+        }
+
+        .charts-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .chart-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .chart-title {
+            text-align: center;
+            font-size: 26px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 4px solid #667eea;
+        }
+
+        .chart-title.publico {
+            border-bottom-color: #27ae60;
+        }
+
+        .chart-wrapper {
+            position: relative;
+            height: 400px;
+            margin-bottom: 30px;
+        }
+
+        canvas {
+            max-width: 100%;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            padding: 15px;
+            color: white;
+        }
+
+        .info-box.publico {
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+        }
+
+        .info-box-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+
+        .info-box-value {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .details-section {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            border-left: 5px solid #667eea;
+            min-height: 300px;
+        }
+
+        .details-section.publico {
+            border-left-color: #27ae60;
+        }
+
+        .details-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .detail-item {
+            margin-bottom: 18px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .detail-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .detail-label {
+            font-size: 12px;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        .detail-value {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            line-height: 1.5;
+        }
+
+        .instruction {
+            text-align: center;
+            color: #999;
+            font-size: 13px;
+            margin-top: 20px;
+            font-style: italic;
+        }
+
+        .legend {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #e0e0e0;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12px;
+        }
+
+        .legend-color {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .legend-text {
+            color: #666;
+        }
+
+        .comparison-table {
+            width: 100%;
+            margin-top: 30px;
+            border-collapse: collapse;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 13px;
+        }
+
+        .comparison-table th {
+            background: #f0f0f0;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .comparison-table tr:hover {
+            background: #f9f9f9;
+        }
+
+        @media (max-width: 1024px) {
+            .charts-container {
+                grid-template-columns: 1fr;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .legend {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 20px 10px;
+            }
+
+            .header h1 {
+                font-size: 32px;
+            }
+
+            .header p {
+                font-size: 16px;
+            }
+
+            .chart-card {
+                padding: 20px;
+            }
+
+            .chart-wrapper {
+                height: 300px;
+            }
+
+            .chart-title {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <div class="header">
+            <h1>PSICÓLOGO JURÍDICO</h1>
+            <p>Análise Completa de Oportunidades - Setores Público e Privado</p>
+        </div>
+
+        <div class="charts-container">
+            <!-- ========== SETOR PRIVADO ========== -->
+            <div class="chart-card">
+                <div class="chart-title">SETOR PRIVADO</div>
+                
+                <div class="chart-wrapper">
+                    <canvas id="privateChart"></canvas>
+                </div>
+
+                <div class="info-grid">
+                    <div class="info-box">
+                        <div class="info-box-label">Salário Médio</div>
+                        <div class="info-box-value" id="privateSalario">R$ 5.000</div>
+                    </div>
+                    <div class="info-box">
+                        <div class="info-box-label">Oportunidades</div>
+                        <div class="info-box-value" id="privateOportunidades">Contínuas</div>
+                    </div>
+                </div>
+
+                <div class="details-section">
+                    <div class="details-title" id="privateTitle">Clique em uma fatia</div>
+                    <div id="privateContent">
+                        <div class="detail-item">
+                            <div class="detail-label">Selecione uma opção</div>
+                            <div class="detail-value">Clique no gráfico para ver detalhes</div>
+                        </div>
+                    </div>
+                    <div class="instruction">↑ Clique nas fatias para ver mais informações</div>
+                </div>
+            </div>
+
+            <!-- ========== SETOR PÚBLICO ========== -->
+            <div class="chart-card">
+                <div class="chart-title publico">SETOR PÚBLICO</div>
+                
+                <div class="chart-wrapper">
+                    <canvas id="publicChart"></canvas>
+                </div>
+
+                <div class="info-grid">
+                    <div class="info-box publico">
+                        <div class="info-box-label">Total de Vagas</div>
+                        <div class="info-box-value" id="publicVagas">537</div>
+                    </div>
+                    <div class="info-box publico">
+                        <div class="info-box-label">Salário Médio</div>
+                        <div class="info-box-value" id="publicSalario">R$ 9.092</div>
+                    </div>
+                </div>
+
+                <div class="details-section publico">
+                    <div class="details-title" id="publicTitle">Clique em uma fatia</div>
+                    <div id="publicContent">
+                        <div class="detail-item">
+                            <div class="detail-label">Selecione uma opção</div>
+                            <div class="detail-value">Clique no gráfico para ver detalhes</div>
+                        </div>
+                    </div>
+                    <div class="instruction">↑ Clique nas fatias para ver mais informações</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // DADOS SETOR PRIVADO (TIPOS DE VAGAS)
+        // ============================================
+        const dadosPrivado = {
+            'Mediação de Conflitos': {
+                descricao: 'Mediador de conflitos e conciliador',
+                salario: 'R$ 228 por audiência',
+                vagas: 'Contínuas',
+                plataformas: 'PROCON-SP, Indeed, LinkedIn',
+                tempo_resposta: '3-7 dias',
+                requisitos: 'Diploma + CRP',
+                beneficios: 'Flexibilidade de horário',
+                jornada: 'Variável'
+            },
+            'Advocacia': {
+                descricao: 'Psicólogo em escritório de advocacia',
+                salario: 'R$ 3.500 - R$ 10.000',
+                vagas: '50-100 vagas',
+                plataformas: 'LinkedIn, Indeed, Catho',
+                tempo_resposta: '5-14 dias',
+                requisitos: 'Diploma + CRP + Especialização',
+                beneficios: 'Vale refeição, transporte, saúde',
+                jornada: '30-40 horas'
+            },
+            'Assistente Técnico': {
+                descricao: 'Assistente técnico particular',
+                salario: 'R$ 1.500 - R$ 5.000 por laudo',
+                vagas: 'Autônomo',
+                plataformas: 'Email direto, TJ, networking',
+                tempo_resposta: '5-15 dias',
+                requisitos: 'Diploma + CRP + Especialização',
+                beneficios: 'Autonomia profissional',
+                jornada: 'Flexível'
+            },
+            'Perito Autônomo': {
+                descricao: 'Perito psicólogo autônomo',
+                salario: 'R$ 5.000 - R$ 25.000/mês',
+                vagas: 'Autônomo',
+                plataformas: 'Registro em TJ e câmaras',
+                tempo_resposta: '1-3 meses',
+                requisitos: 'Diploma + CRP + Especialização',
+                beneficios: 'Renda variável, autonomia',
+                jornada: 'Flexível'
+            }
+        };
+
+        // ============================================
+        // DADOS SETOR PÚBLICO
+        // ============================================
+        const dadosPublico = {
+            'TJ-SP': {
+                descricao: 'Tribunal de Justiça de São Paulo',
+                vagas: 137,
+                percentual: '25%',
+                salario: 'R$ 9.061,53',
+                jornada: '30 horas semanais',
+                edital: '19 de dezembro de 2024',
+                inscricoes: '08 de janeiro a 10 de fevereiro de 2025',
+                prova: '06 de abril de 2025',
+                estabilidade: 'Sim (servidor público)',
+                beneficios: 'Vale refeição, transporte, saúde'
+            },
+            'DPE-SP': {
+                descricao: 'Defensoria Pública do Estado de São Paulo',
+                vagas: 400,
+                percentual: '75%',
+                salario: 'R$ 9.123,00',
+                jornada: '40 horas semanais',
+                edital: '24 de janeiro de 2025',
+                inscricoes: '27 de janeiro a 27 de fevereiro de 2025',
+                prova: '13 de abril de 2025',
+                estabilidade: 'Sim (servidor público)',
+                beneficios: 'Vale refeição, transporte, saúde'
+            }
+        };
+
+        // ============================================
+        // GRÁFICO SETOR PRIVADO
+        // ============================================
+        const ctxPrivate = document.getElementById('privateChart').getContext('2d');
+        const privateChart = new Chart(ctxPrivate, {
+            type: 'doughnut',
+            data: {
+                labels: [
+                    'Mediação de Conflitos',
+                    'Advocacia',
+                    'Assistente Técnico',
+                    'Perito Autônomo'
+                ],
+                datasets: [{
+                    data: [25, 35, 20, 20],
+                    backgroundColor: [
+                        '#4ECDC4',
+                        '#FF6B6B',
+                        '#4A4A4A',
+                        '#FFE66D'
+                    ],
+                    borderColor: [
+                        '#4ECDC4',
+                        '#FF6B6B',
+                        '#4A4A4A',
+                        '#FFE66D'
+                    ],
+                    borderWidth: 3,
+                    hoverOffset: 25,
+                    hoverBorderWidth: 5
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        enabled: true,
+                        backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                        padding: 15,
+                        titleFont: { size: 14, weight: 'bold' },
+                        bodyFont: { size: 12 },
+                        callbacks: {
+                            title: function(context) {
+                                return context[0].label;
+                            },
+                            label: function(context) {
+                                return 'Clique para mais detalhes';
+                            }
+                        }
+                    }
+                },
+                onClick: function(event, elements) {
+                    if (elements.length > 0) {
+                        const index = elements[0].index;
+                        const labels = ['Mediação de Conflitos', 'Advocacia', 'Assistente Técnico', 'Perito Autônomo'];
+                        mostrarInfoPrivado(labels[index]);
+                    }
+                }
+            }
+        });
+
+        // ============================================
+        // GRÁFICO SETOR PÚBLICO
+        // ============================================
+        const ctxPublic = document.getElementById('publicChart').getContext('2d');
+        const publicChart = new Chart(ctxPublic, {
+            type: 'doughnut',
+            data: {
+                labels: ['TJ-SP', 'DPE-SP'],
+                datasets: [{
+                    data: [137, 400],
+                    backgroundColor: ['#3498db', '#27ae60'],
+                    borderColor: ['#3498db', '#27ae60'],
+                    borderWidth: 3,
+                    hoverOffset: 25,
+                    hoverBorderWidth: 5
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        enabled: true,
+                        backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                        padding: 15,
+                        titleFont: { size: 14, weight: 'bold' },
+                        bodyFont: { size: 12 },
+                        callbacks: {
+                            title: function(context) {
+                                return context[0].label;
+                            },
+                            label: function(context) {
+                                return 'Vagas: ' + context.parsed + ' (' + 
+                                    Math.round((context.parsed / 537) * 100) + '%)';
+                            }
+                        }
+                    }
+                },
+                onClick: function(event, elements) {
+                    if (elements.length > 0) {
+                        const index = elements[0].index;
+                        const labels = ['TJ-SP', 'DPE-SP'];
+                        mostrarInfoPublico(labels[index]);
+                    }
+                }
+            }
+        });
+
+        // ============================================
+        // FUNÇÕES DE EXIBIÇÃO
+        // ============================================
+
+        function mostrarInfoPrivado(categoria) {
+            const info = dadosPrivado[categoria];
+            const title = document.getElementById('privateTitle');
+            const content = document.getElementById('privateContent');
+            const salario = document.getElementById('privateSalario');
+            const oportunidades = document.getElementById('privateOportunidades');
+
+            title.textContent = categoria;
+            salario.textContent = info.salario;
+            oportunidades.textContent = info.vagas;
+
+            content.innerHTML = `
+                <div class="detail-item">
+                    <div class="detail-label">Descrição</div>
+                    <div class="detail-value">${info.descricao}</div>
+                </div>
+
+                <div class="detail-item">
+                    <div class="detail-label">Salário</div>
+                    <div class="detail-value">${info.salario}</div>
+                </div>
+
+                <div class="detail-item">
+                    <div class="detail-label">Plataformas de Busca</div>
+                    <div class="detail-value">${info.plataformas}</div>
+                </div>
+
+                <div class="detail-item">
+                    <div class="detail-label">Tempo de Resposta</div>
+                    <div class="detail-value">${info.tempo_resposta}</div>
+                </div>
+
+                <div class="detail-item">
+                    <div class="detail-label">Requisitos</div>
+                    <div class="detail-value">${info.requisitos}</div>
+                </div>
+
+                <div class="detail-item">
+                    <div class="detail-label">Jornada</div>
+                    <div class="detail-value">${info.jornada}</div>
+                </div>
+
+                <div class="detail-item">
+                    <div class="detail-label">Benefícios</div>
+                    <div class="detail-value">${info.beneficios}</div>
+                </div>
+            `;
+        }
+
+        function mostrarInfoPublico(instituicao) {
+            const info = dadosPublico[instituicao];
+            const title = document.getElementById('publicTitle');
+            const content = document.getElementById('publicContent');
+
+            title.textContent = instituicao;
+
+            content.innerHTML = `
+                <div class="detail-item">
+                    <div class="detail-label">Instituição</div>
+                    <div class="detail-value">${info.descricao}</div>
+                </div>
+
+                <div class="detail-item">
+                    <div class="detail-label">Vagas Disponíveis</div>
+                    <div class="detail-value">${info.vagas} vagas (${info.percentual})</div>
+                </div>
+
+                <div class="detail-item">
+                    <div class="detail-label">Salário Inicial</div>
+                    <div class="detail-value">${info.salario}</div>
+                </div>
+
+                <div class="detail-item">
+                    <div class="detail-label">Jornada de Trabalho</div>
+                    <div class="detail-value">${info.jornada}</div>
+                </div>
+
+                <div class="detail-item">
+                    <div class="detail-label">Edital Publicado</div>
+                    <div class="detail-value">${info.edital}</div>
+                </div>
+
+                <div class="detail-item">
+                    <div class="detail-label">Período de Inscrições</div>
+                    <div class="detail-value">${info.inscricoes}</div>
+                </div>
+
+                <div class="detail-item">
+                    <div class="detail-label">Data da Prova</div>
+                    <div class="detail-value">${info.prova}</div>
+                </div>
+
+                <div class="detail-item">
+                    <div class="detail-label">Estabilidade</div>
+                    <div class="detail-value">${info.estabilidade}</div>
+                </div>
+
+                <div class="detail-item">
+                    <div class="detail-label">Benefícios</div>
+                    <div class="detail-value">${info.beneficios}</div>
+                </div>
+            `;
+        }
+
+        // Mostrar informações padrão ao carregar
+        mostrarInfoPrivado('Advocacia');
+        mostrarInfoPublico('DPE-SP');
+    </script>
+</body>
+</html>
